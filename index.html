@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Clicker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      background: #020617;
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+    }
+    h1 {
+      margin: 0 0 12px;
+    }
+    .money {
+      font-size: 24px;
+      margin: 16px 0;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #22c55e;
+      color: #000;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💼 Business Clicker</h1>
+    <div class="money">💰 <span id="money">0</span></div>
+    <button onclick="clickMoney()">Клик</button>
+  </div>
+
+  <script>
+    let money = Number(localStorage.getItem('money') || 0);
+    const moneyEl = document.getElementById('money');
+
+    function render() {
+      moneyEl.textContent = money;
+      localStorage.setItem('money', money);
+    }
+
+    function clickMoney() {
+      money += 1;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
